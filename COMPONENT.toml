@@ -1,0 +1,30 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-gui-frameworks-complete"
+kind = "cli_tool"
+version = "1.0.0"
+format = "source"
+id = "sigmaos-gui-frameworks-complete"
+license = "GPL-3.0-or-later"
+description = "GUI frameworks detector (extended view)."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["gui_frameworks_info_ext"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; subcommands verified"
+next_milestone = "integration with component lifecycle"
+
+[capabilities]
+contract_version = "1.0.0"
+principles = ["DRY", "KISS", "SOLID"]

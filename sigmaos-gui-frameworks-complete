@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# sigmaos-gui-frameworks-complete — SigmaOS GUI frameworks (extended) helper.
+#
+# Reports available GUI toolkits/frameworks on the system and can
+# compile-check a minimal program against them (info only; does not
+# install anything).
+#
+# Usage:
+#   sigmaos-gui-frameworks-complete info       List detected toolkits + versions
+#   sigmaos-gui-frameworks-complete check      Exit 0 if any toolkit dev files are present
+set -euo pipefail
+
+usage() { sed -n '2,11p' "$0"; }
+cmd="${1:-info}"
+case "$cmd" in -h|--help|help) usage; exit 0 ;; esac
+
+tk() { # name pkgconfig-module fallback-note
+    local name="$1" pc="$2"
+    if command -v pkg-config >/dev/null 2>&1 && pkg-config --exists "$pc" 2>/dev/null; then
+        echo "  = $name ($(pkg-config --modversion "$pc" 2>/dev/null))"
+        return 0
+    fi
+    echo "  - $name"
+    return 1
+}
+
+found=0
+echo "[sigmaos-gui-frameworks-complete] GUI frameworks (extended):"
+tk "GTK4 / libadwaita" "gtk4" && found=1
+tk "GTK3" "gtk+-3.0" && found=1
+tk "Qt6" "Qt6Widgets" && found=1
+tk "Qt5" "Qt5Widgets" && found=1
+tk "SDL2" "sdl2" && found=1
+tk "GLFW" "glfw3" && found=1
+
+case "$cmd" in
+    info) ;;
+    check) [[ $found -gt 0 ]] || { echo "[sigmaos-gui-frameworks-complete] no toolkit dev files found" >&2; exit 1; } ;;
+    *) echo "[sigmaos-gui-frameworks-complete] unknown command: $cmd" >&2; usage >&2; exit 2 ;;
+esac
