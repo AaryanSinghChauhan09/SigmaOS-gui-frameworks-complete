@@ -1,6 +1,6 @@
 ---
 name: sigmaos-gui-frameworks-complete-maintenance
-description: Maintain SigmaOS-gui-frameworks-complete (sigmaos): GUI frameworks detector (extended view).
+description: "Maintain SigmaOS-gui-frameworks-complete (sigmaos): GUI frameworks detector (extended view)."
 ---
 
 # SigmaOS-gui-frameworks-complete Maintenance & Parity Skill
