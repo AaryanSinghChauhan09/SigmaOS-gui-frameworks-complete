@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** `gui_frameworks_info_ext`
+- **Provides:** gui_frameworks_info_ext
 - **Depends on:** —
 
 ## What's next
