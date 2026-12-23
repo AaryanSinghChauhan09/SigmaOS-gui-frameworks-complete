@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-gui-frameworks-complete"
+name = "SigmaOS-gui-frameworks-complete"
 kind = "cli_tool"
 version = "0.1.0"
 format = "source"
